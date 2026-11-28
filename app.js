@@ -124,7 +124,12 @@ function reviewsForProduct(productId) {
 }
 
 function renderProducts() {
-  const categories = ["All", ...new Set(products.map((product) => product.category).filter(Boolean))];
+  const categories = [...new Set([
+    "All",
+    "Corporate",
+    "Casual",
+    ...products.map((product) => product.category).filter(Boolean),
+  ])];
   if (!categories.includes(activeCategory)) activeCategory = "All";
   const search = searchInput.value.trim().toLowerCase();
   const visible = products.filter((product) => {
