@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f4ef">
+    <meta name="description" content="Thoughtfully sourced timepieces, selected to be worn for years.">
+    <title>Second Hour — Considered timepieces</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="announcement">Complimentary insured shipping on every order <span>·</span> Carefully checked, ready to wear</div>
+
+    <header class="site-header">
+      <a class="wordmark" href="#" aria-label="Second Hour home">
+        <span class="wordmark-icon" aria-hidden="true">Ⅱ</span>
+        <span>SECOND HOUR<small>TIME, WELL SPENT</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#collection">The collection</a>
+        <a href="#story">Our approach</a>
+        <a href="#support">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="text-button admin-trigger" type="button">Manage stock</button>
+        <button class="text-button track-trigger" type="button">Track order</button>
+        <button class="cart-button" id="cart-toggle" type="button" aria-label="Open shopping bag">
+          Bag <span id="cart-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A better kind of second hand</p>
+          <h1>Good watches.<br><em>More good years.</em></h1>
+          <p class="hero-description">Considered timepieces with a little history and a lot of life left. Each one inspected, honestly described, and ready for its next chapter.</p>
+          <a class="button button-dark" href="#collection">Find your next watch <span aria-hidden="true">↗</span></a>
+          <div class="hero-proof">
+            <span class="proof-stars" aria-label="Five stars">★★★★★</span>
+            <span>Picked with care. Worn with confidence.</span>
+          </div>
+        </div>
+        <div class="hero-image">
+          <div class="hero-product-reel" role="img" aria-label="Animated product views: full watch, dial, case, and strap">
+            <div class="hero-reel-frame frame-full"><img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt=""></div>
+            <div class="hero-reel-frame frame-dial"><img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt=""></div>
+            <div class="hero-reel-frame frame-case"><img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt=""></div>
+            <div class="hero-reel-frame frame-strap"><img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt=""></div>
+          </div>
+          <div class="hero-image-note">
+            <span>PRODUCT TOUR</span>
+            <span class="hero-reel-labels" aria-hidden="true">
+              <span class="reel-label-full">01 / 04 · FULL WATCH</span>
+              <span class="reel-label-dial">02 / 04 · THE DIAL</span>
+              <span class="reel-label-case">03 / 04 · THE CASE</span>
+              <span class="reel-label-strap">04 / 04 · THE STRAP</span>
+            </span>
+          </div>
+          <div class="hero-image-caption"><span>A good thing<br>keeps going.</span><span class="caption-arrow" aria-hidden="true">↘</span></div>
+          <button class="hero-motion-toggle" id="hero-motion-toggle" type="button" aria-label="Pause product animation" aria-pressed="false">Pause</button>
+        </div>
+        <div class="hero-side-note">A LITTLE LESS NEW.<br>A LOT MORE YOU.</div>
+      </section>
+
+      <section class="trust-strip" aria-label="Our commitments">
+        <div><span class="trust-icon" aria-hidden="true">✳</span><span><strong>Individually inspected</strong><small>Every detail checked by hand</small></span></div>
+        <div><span class="trust-icon" aria-hidden="true">↗</span><span><strong>Honest condition notes</strong><small>What you see is what you get</small></span></div>
+        <div><span class="trust-icon" aria-hidden="true">⌁</span><span><strong>Insured delivery</strong><small>Tracked, safe, and on its way</small></span></div>
+      </section>
+
+      <section class="collection-section" id="collection">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> The current collection</p>
+            <h2>Find the one <em>that feels right.</em></h2>
+          </div>
+          <p class="section-description">One-of-a-kind pieces, each with its own story.<br>Take your time — the right one is worth it.</p>
+        </div>
+        <div class="collection-toolbar">
+          <div class="filter-list" id="category-filters" aria-label="Filter by category">
+            <button type="button" class="filter-button is-active" data-category="All">All watches</button>
+          </div>
+          <label class="search-box">
+            <span class="sr-only">Search watches</span>
+            <span aria-hidden="true">⌕</span>
+            <input id="product-search" type="search" placeholder="Find a watch">
+          </label>
+        </div>
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+        <p class="empty-state" id="empty-state" hidden>No watches match that search. Try another name or category.</p>
+      </section>
+
+      <section class="story-section" id="story">
+        <div class="story-mark" aria-hidden="true">Ⅱ</div>
+        <div>
+          <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> The Second Hour standard</p>
+          <h2>Not just a watch.<br><em>A good decision.</em></h2>
+          <p>We believe the best things aren't always the newest. Every piece in our collection is chosen for its character, checked for its condition, and described like we'd describe it to a friend.</p>
+          <a class="story-link" href="#support">A question? Talk to a real person <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="story-aside"><span>GOOD THINGS<br>TAKE THEIR TIME.</span><span>EST. WITH INTENTION</span></div>
+      </section>
+
+      <section class="returns-section" id="returns">
+        <div class="returns-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A clear, considered process</p>
+          <h2>Returns &amp; <em>refunds.</em></h2>
+          <p>Request a return within <strong>7 days of delivery</strong>. Watches must be returned in the same condition received, with their original packaging and accessories.</p>
+          <div class="returns-demo-note"><strong>Demo policy:</strong> online payments and refunds are not active on this prototype. Replace the sample support email and confirm the policy before accepting real orders.</div>
+          <a class="button button-outline" href="mailto:support@example.com?subject=Return%20request">Start a return request <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="returns-steps">
+          <h3>How to request a return</h3>
+          <ol>
+            <li><span>01</span><div><strong>Contact support within 7 days</strong><p>Include your tracking/order ID, the watch name, delivery date, and why you’re requesting a return. Add clear photos if there’s a problem with the item.</p></div></li>
+            <li><span>02</span><div><strong>Wait for return instructions</strong><p>We’ll reply with next steps. Please don’t send the watch until support confirms how to return it.</p></div></li>
+            <li><span>03</span><div><strong>Pack it securely</strong><p>Include the original packaging and accessories, and keep the return-shipping receipt. Return-shipping arrangements are decided case by case.</p></div></li>
+            <li><span>04</span><div><strong>We inspect and update you</strong><p>After the watch is received and checked, approved refunds are sent to the original payment method.</p></div></li>
+          </ol>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="support">
+      <a class="wordmark footer-wordmark" href="#">
+        <span class="wordmark-icon" aria-hidden="true">Ⅱ</span>
+        <span>SECOND HOUR<small>TIME, WELL SPENT</small></span>
+      </a>
+      <p>Good watches. More good years.</p>
+      <div class="footer-links">
+        <a class="footer-contact" href="mailto:support@example.com">Questions? Get in touch <span aria-hidden="true">↗</span></a>
+        <a class="footer-policy" href="#returns">Returns &amp; refunds <span aria-hidden="true">↗</span></a>
+      </div>
+      <small class="footer-copyright">© <span id="current-year"></span> Second Hour</small>
+    </footer>
+
+    <div class="overlay" id="cart-overlay" hidden>
+      <button class="overlay-backdrop" type="button" data-close="cart" aria-label="Close shopping bag"></button>
+      <aside class="side-panel cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+        <div class="panel-heading">
+          <div><p class="eyebrow">Your selection</p><h2 id="cart-title">Shopping bag <span id="cart-heading-count">(0)</span></h2></div>
+          <button class="icon-button" type="button" data-close="cart" aria-label="Close shopping bag">×</button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-empty" id="cart-empty"><span aria-hidden="true">Ⅱ</span><p>Your bag is taking a breather.</p><button class="text-button" type="button" data-close="cart">Explore the collection ↗</button></div>
+        <div class="cart-footer" id="cart-footer" hidden>
+          <div class="cart-total"><span>Subtotal</span><strong id="cart-total"></strong></div>
+          <p>Delivery details can be arranged when we reply to your order.</p>
+          <p class="form-message" id="cart-availability-note" hidden>Remove unavailable watches before continuing.</p>
+          <button class="button button-dark button-full" id="checkout-button" type="button">Continue to order <span aria-hidden="true">↗</span></button>
+        </div>
+      </aside>
+    </div>
+
+    <div class="overlay" id="checkout-overlay" hidden>
+      <button class="overlay-backdrop" type="button" data-close="checkout" aria-label="Close order form"></button>
+      <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+        <div class="panel-heading">
+          <div><p class="eyebrow">Nearly yours</p><h2 id="checkout-title">Complete demo order</h2></div>
+          <button class="icon-button" type="button" data-close="checkout" aria-label="Close order form">×</button>
+        </div>
+        <p class="dialog-intro" id="checkout-intro">Enter your details to simulate an order. We check the selected watches are still available before confirming.</p>
+        <p class="demo-payment-warning" id="demo-payment-warning"><strong>Demo only:</strong> use the test card number shown below. No payment is taken. Never enter a real card number; this demo does not save or send card details.</p>
+        <form id="checkout-form" class="form-stack" novalidate>
+          <label for="order-name">Full name<input id="order-name" name="name" autocomplete="name" required maxlength="80" aria-describedby="order-name-error"><span class="field-error" id="order-name-error"></span></label>
+          <label for="order-email">Email address<input id="order-email" name="email" type="email" autocomplete="email" required aria-describedby="order-email-error"><span class="field-error" id="order-email-error"></span></label>
+          <label for="order-phone">Nigerian phone number<input id="order-phone" name="phone" type="tel" autocomplete="tel" placeholder="0803 123 4567" required aria-describedby="order-phone-error"><span class="field-error" id="order-phone-error"></span></label>
+          <label for="demo-card-number">Test card number<input id="demo-card-number" name="cardNumber" type="text" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" required aria-describedby="card-number-error"><span class="field-error" id="card-number-error"></span></label>
+          <label for="order-note">Anything we should know? <span class="optional">(optional)</span><textarea id="order-note" name="note" rows="3" placeholder="Questions or delivery preferences…"></textarea></label>
+          <p class="form-message" id="checkout-error" role="alert"></p>
+          <button class="button button-dark button-full" type="submit">Confirm demo order <span aria-hidden="true">↗</span></button>
+        </form>
+        <p class="form-note" id="checkout-form-note">Test card: 4242 4242 4242 4242 · This demo checks card-number format only; it does not verify or charge a card.</p>
+        <div class="order-confirmation" id="order-confirmation" hidden>
+          <p class="success-banner">Demo payment confirmed. No real payment was taken.</p>
+          <p>Your order is saved in this browser. Use this tracking ID to look it up later:</p>
+          <strong class="tracking-code" id="confirmation-tracking-id"></strong>
+          <div class="order-rating-section">
+            <h3>How was your purchase?</h3>
+            <p>Share a rating for each watch in this order.</p>
+            <div id="order-rating-forms" data-rating-container></div>
+          </div>
+          <button class="button button-outline button-full track-trigger" type="button">Track this order</button>
+        </div>
+        <p class="form-note" id="order-storage-note">Demo orders and ratings stay in this browser; this is not a real payment system.</p>
+      </section>
+    </div>
+
+    <div class="overlay" id="tracking-overlay" hidden>
+      <button class="overlay-backdrop" type="button" data-close="tracking" aria-label="Close order tracking"></button>
+      <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="tracking-title">
+        <div class="panel-heading">
+          <div><p class="eyebrow">Your order</p><h2 id="tracking-title">Track an order</h2></div>
+          <button class="icon-button" type="button" data-close="tracking" aria-label="Close order tracking">×</button>
+        </div>
+        <p class="dialog-intro">Enter the tracking ID from your order confirmation. Demo order records are available only in the browser where the order was placed.</p>
+        <form id="tracking-form" class="form-stack" novalidate>
+          <label for="tracking-id-input">Tracking ID<input id="tracking-id-input" name="trackingId" required placeholder="SH-XXXXXXXXXX" aria-describedby="tracking-error"></label>
+          <p class="form-message" id="tracking-error" role="alert"></p>
+          <button class="button button-dark button-full" type="submit">Find my order</button>
+        </form>
+        <div class="tracking-result" id="tracking-result" hidden></div>
+      </section>
+    </div>
+
+    <div class="overlay" id="admin-overlay" hidden>
+      <button class="overlay-backdrop" type="button" data-close="admin" aria-label="Close stock manager"></button>
+      <section class="dialog admin-dialog" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+        <div class="panel-heading">
+          <div><p class="eyebrow">Your shop, your edit</p><h2 id="admin-title">Manage the collection</h2></div>
+          <button class="icon-button" type="button" data-close="admin" aria-label="Close stock manager">×</button>
+        </div>
+        <p class="local-notice"><span aria-hidden="true">ⓘ</span> Demo mode: changes are saved in this browser only. They are not shared with customers on other devices.</p>
+        <form id="product-form" class="form-stack">
+          <input type="hidden" name="id">
+          <div class="form-row">
+            <label>Watch name<input name="name" required maxlength="80" placeholder="e.g. The Field Automatic"></label>
+            <label>Price<input name="price" type="number" min="0.01" step="0.01" required placeholder="0.00"></label>
+          </div>
+          <div class="form-row">
+            <label>Category<input name="category" required maxlength="40" placeholder="e.g. Automatic"></label>
+            <label>Condition<input name="condition" maxlength="60" placeholder="e.g. Excellent condition"></label>
+          </div>
+          <label class="availability-label"><input name="available" type="checkbox" checked> Available to order</label>
+          <label>Description<textarea name="description" rows="3" required maxlength="500" placeholder="Tell customers what makes this one special."></textarea></label>
+          <label>Product photo<input id="product-image" name="image" type="file" accept="image/*"><span class="input-hint">Or paste an image URL in the field below.</span></label>
+          <label>Image URL<input name="imageUrl" type="url" placeholder="https://…"></label>
+          <div class="image-preview" id="image-preview" hidden><img alt="Product image preview"><button class="text-button" id="remove-image" type="button">Remove image</button></div>
+          <div class="form-actions"><button class="button button-outline" id="cancel-edit" type="button" hidden>Cancel edit</button><button class="button button-dark" type="submit">Save watch</button></div>
+          <p class="form-message" id="admin-message" role="status"></p>
+        </form>
+        <div class="inventory-list-heading"><h3>Current inventory</h3><span id="inventory-count"></span></div>
+        <div class="inventory-list" id="inventory-list"></div>
+      </section>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
